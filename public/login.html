@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Chhata Kosi Bhargava</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ========== TOP HEADER BAR ========== -->
+    <header class="top-header" id="topHeader">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-om"></i>
+                <span>Chhata Kosi Bhargava</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar navbar-solid" id="navbar">
+        <div class="nav-container">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-users"></i> About Us</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                <li><a href="login.html" class="btn-login active"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== LOGIN SECTION ========== -->
+    <section class="login-section">
+        <div class="login-container">
+            <div class="login-left">
+                <div class="login-left-content">
+                    <i class="fas fa-om login-big-icon"></i>
+                    <h2>Welcome Back!</h2>
+                    <p>Login to connect with your Chhata Kosi Bhargava community members and stay updated.</p>
+                    <div class="login-features">
+                        <div class="login-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Access community directory</span>
+                        </div>
+                        <div class="login-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>View upcoming events</span>
+                        </div>
+                        <div class="login-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Connect with members</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-right">
+                <div class="login-form-container">
+                    <h2 class="login-title"><i class="fas fa-sign-in-alt"></i> Login</h2>
+                    <p class="login-subtitle">Sign in to your account</p>
+
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <!-- Role Selector -->
+                        <div class="form-group">
+                            <label for="role"><i class="fas fa-user-tag"></i> Login As</label>
+                            <div class="role-selector">
+                                <input type="radio" id="roleAdmin" name="role" value="admin">
+                                <label for="roleAdmin" class="role-option">
+                                    <i class="fas fa-user-shield"></i>
+                                    <span>Admin</span>
+                                </label>
+
+                                <input type="radio" id="roleMember" name="role" value="member" checked>
+                                <label for="roleMember" class="role-option">
+                                    <i class="fas fa-user"></i>
+                                    <span>Member</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-group">
+                            <label for="password"><i class="fas fa-lock"></i> Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword()">
+                                    <i class="fas fa-eye" id="eyeIcon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" name="remember">
+                                <span>Remember me</span>
+                            </label>
+                            <a href="#" class="forgot-password" onclick="showForgotPassword(event)">Forgot Password?</a>
+                        </div>
+
+                        <!-- Login Button -->
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </form>
+
+                    <div class="login-footer">
+                        <p>Don't have an account? <a href="#">Contact Admin</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FORGOT PASSWORD MODAL ========== -->
+    <div class="modal-overlay" id="forgotModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeForgotPassword()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon">
+                <i class="fas fa-key"></i>
+            </div>
+            <h3>Forgot Password?</h3>
+            <p>Enter your registered email and Aadhar No. or DOB (YYYY-MM-DD) to recover your password.</p>
+            <form onsubmit="handleForgotPassword(event)">
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="resetEmail" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <div class="input-wrapper">
+                        <i class="fas fa-id-card input-icon"></i>
+                        <input type="text" id="resetVerification" placeholder="Aadhar No. or DOB" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" style="margin-top: 20px;">
+                    <i class="fas fa-search"></i> Find Password
+                </button>
+            </form>
+            <div id="recoveredPasswordDisplay" style="display: none; margin-top: 20px; padding: 15px; background: #e8f5e9; color: #2e7d32; border-radius: 8px; font-weight: bold; text-align: center;">
+                Your Password: <span id="recoveredPasswordText"></span>
+            </div>
+            <a href="#" class="back-to-login" onclick="closeForgotPassword()" style="display: block; margin-top: 15px;">
+                <i class="fas fa-arrow-left"></i> Back to Login
+            </a>
+        </div>
+    </div>
+
+    <!-- ========== LOGIN LOADING OVERLAY ========== -->
+    <div class="loading-overlay hidden" id="loginLoadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <i class="fas fa-om fa-spin"></i>
+            </div>
+            <h2>Welcome, Admin</h2>
+            <p>Logging you in...</p>
+            <div class="loading-bar">
+                <div class="loading-bar-fill" id="loginLoadingBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chhata Kosi Bhargava. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/script.js"></script>
+</body>
+</html>

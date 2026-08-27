@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Panel - Chhata Kosi Bhargava</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .profile-card { display: flex; gap: 30px; align-items: flex-start; }
+        .profile-photo { width: 150px; height: 150px; border-radius: 12px; object-fit: cover; background: #eee; border: 3px solid #7b1a1a; }
+        .profile-details { flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .detail-group label { font-size: 0.85rem; color: #888; font-weight: 600; display: block; margin-bottom: 5px; }
+        .detail-group p { font-size: 1.05rem; color: #333; font-weight: 500; margin: 0; }
+        .event-card { border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; background: #fff; }
+        .event-info h4 { margin: 0 0 10px 0; color: #7b1a1a; font-size: 1.2rem; }
+        .event-info p { margin: 5px 0; color: #555; font-size: 0.95rem; }
+        .event-info i { width: 20px; text-align: center; color: #7b1a1a; }
+        .event-price { font-size: 1.4rem; font-weight: 700; color: #2e7d32; text-align: right; }
+        .event-price.free { color: #f57c00; }
+        .payment-box { background: #fafafa; border: 1px dashed #ccc; padding: 15px; border-radius: 8px; margin-top: 15px; display: none; }
+        .payment-box.active { display: block; }
+        .qr-image { max-width: 150px; display: block; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; }
+        @media (max-width: 768px) {
+            .profile-card { flex-direction: column; }
+            .profile-details { grid-template-columns: 1fr; }
+            .event-card { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .event-action { width: 100%; text-align: left; }
+            .event-price { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== LOADING OVERLAY ========== -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <i class="fas fa-om fa-spin"></i>
+            </div>
+            <h2 id="welcomeLoadingName">Welcome, Member</h2>
+            <p>Loading Member Panel...</p>
+            <div class="loading-bar">
+                <div class="loading-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MEMBER WRAPPER ========== -->
+    <div class="admin-wrapper" id="adminWrapper">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-om"></i> Member Panel</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item active" data-section="profile">
+                    <i class="fas fa-user"></i> <span>Profile</span>
+                </li>
+                <li class="sidebar-menu-item" data-section="request">
+                    <i class="fas fa-file-alt"></i> <span>Member Request</span>
+                </li>
+                <li class="sidebar-menu-item" data-section="track">
+                    <i class="fas fa-search"></i> <span>Track Request</span>
+                </li>
+                <li class="sidebar-menu-item" data-section="events">
+                    <i class="fas fa-glass-cheers"></i> <span>Events</span>
+                </li>
+                <li class="sidebar-menu-item" data-section="vehicle">
+                    <i class="fas fa-bus"></i> <span>Vehicle Reserve</span>
+                </li>
+                <li class="sidebar-menu-item" data-section="tickets">
+                    <i class="fas fa-ticket-alt"></i> <span>My Tickets</span>
+                </li>
+                <li class="sidebar-menu-item" data-section="reset">
+                    <i class="fas fa-lock"></i> <span>Reset Password</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="sidebar-logout" id="memberLogout">
+                    <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="admin-content">
+
+            <!-- Top Bar -->
+            <div class="admin-topbar">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="topbar-info">
+                    <span>Welcome, <strong id="topbarName">Member</strong></span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+
+            <!-- ===== PROFILE SECTION ===== -->
+            <div class="admin-section active" id="section-profile">
+                <h2 class="section-heading"><i class="fas fa-user"></i> My Profile</h2>
+                <div class="admin-card">
+                    <div class="profile-card">
+                        <img id="profilePhoto" src="https://via.placeholder.com/150" alt="Profile" class="profile-photo">
+                        <div class="profile-details">
+                            <div class="detail-group">
+                                <label>Full Name</label>
+                                <p id="profileName">-</p>
+                            </div>
+                            <div class="detail-group">
+                                <label>Member ID</label>
+                                <p id="profileId">-</p>
+                            </div>
+                            <div class="detail-group">
+                                <label>Mobile Number</label>
+                                <p id="profileMobile">-</p>
+                            </div>
+                            <div class="detail-group">
+                                <label>Email ID</label>
+                                <p id="profileEmail">-</p>
+                            </div>
+                            <div class="detail-group">
+                                <label>Aadhar Number</label>
+                                <p id="profileAadhar">-</p>
+                            </div>
+                            <div class="detail-group">
+                                <label>Date of Birth</label>
+                                <p id="profileDob">-</p>
+                            </div>
+                            <div class="detail-group" style="grid-column: 1 / -1;">
+                                <label>Address</label>
+                                <p id="profileAddress">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== MEMBER REQUEST SECTION ===== -->
+            <div class="admin-section" id="section-request">
+                <h2 class="section-heading"><i class="fas fa-file-alt"></i> New Member Request</h2>
+                <div class="admin-card">
+                    <p style="margin-bottom: 20px; color: #666;">Need to update your details? Submit a request here with supporting proof.</p>
+                    <form id="requestForm">
+                        <div class="form-grid form-grid-2">
+                            <div class="form-field">
+                                <label>Change Type</label>
+                                <select id="reqChangeType" required>
+                                    <option value="" disabled selected>Select what to change</option>
+                                    <option value="name">Name</option>
+                                    <option value="mobile">Mobile Number</option>
+                                    <option value="email">Email ID</option>
+                                    <option value="aadhar">Aadhar Number</option>
+                                    <option value="address">Address</option>
+                                    <option value="other">Other Details</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Proof Type</label>
+                                <select id="reqProofType" required>
+                                    <option value="Aadhar Card">Aadhar Card</option>
+                                    <option value="PAN Card">PAN Card</option>
+                                    <option value="Voter ID">Voter ID</option>
+                                    <option value="Passport">Passport</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-field" style="margin-bottom: 20px;">
+                            <label>New Value / Details</label>
+                            <textarea id="reqNewValue" rows="3" placeholder="Enter the new details exactly as they should appear..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-admin"><i class="fas fa-paper-plane"></i> Submit Request</button>
+                    </form>
+                </div>
+                
+                <div class="admin-card" style="margin-top: 30px;">
+                    <h3><i class="fas fa-calendar-alt"></i> Book Appointment to Visit Admin</h3>
+                    <p style="margin-bottom: 15px; color: #666; font-size: 0.9rem;">Select an available slot below to book an in-person visit with the Admin.</p>
+                    <form id="bookSlotForm" onsubmit="bookSlot(event)">
+                        <div class="form-grid form-grid-2">
+                            <div class="form-field">
+                                <label>Available Slots</label>
+                                <select id="availableSlots" required>
+                                    <option value="" disabled selected>Loading slots...</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-admin" style="margin-top:15px;"><i class="fas fa-check-circle"></i> Confirm Booking</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ===== TRACK REQUEST SECTION ===== -->
+            <div class="admin-section" id="section-track">
+                <h2 class="section-heading"><i class="fas fa-search"></i> Track Requests</h2>
+                <div class="admin-card">
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Reference ID</th>
+                                    <th>Change Type</th>
+                                    <th>New Value</th>
+                                    <th>Date Submitted</th>
+                                    <th>Status</th>
+                                    <th>Admin Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trackRequestsBody">
+                                <tr><td colspan="6" class="empty-msg">No requests submitted yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== EVENTS SECTION ===== -->
+            <div class="admin-section" id="section-events">
+                <h2 class="section-heading"><i class="fas fa-glass-cheers"></i> Upcoming Events</h2>
+                <div id="eventsContainer">
+                    <!-- Events populated by JS -->
+                </div>
+            </div>
+
+            <!-- ===== VEHICLE RESERVE SECTION ===== -->
+            <div class="admin-section" id="section-vehicle">
+                <h2 class="section-heading"><i class="fas fa-bus"></i> Vehicle Reservation</h2>
+                <div class="admin-card">
+                    <p style="margin-bottom: 20px; color: #666;">Enter your Tour PNR number to book a vehicle and assign passenger names.</p>
+                    
+                    <div class="form-grid form-grid-2" id="pnrSearchBox">
+                        <div class="form-field">
+                            <label>Tour PNR No.</label>
+                            <input type="text" id="vehPnrInput" placeholder="e.g. PNR123456" required>
+                        </div>
+                        <div class="form-field" style="display: flex; align-items: flex-end;">
+                            <button type="button" class="btn-admin" onclick="searchPnr()"><i class="fas fa-search"></i> Find PNR</button>
+                        </div>
+                    </div>
+
+                    <form id="vehicleForm" style="display: none; margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+                        <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                            <h4 id="vehEventName" style="margin: 0 0 5px 0; color: #7b1a1a;">-</h4>
+                            <p style="margin: 0; color: #555;">Total Tickets: <strong id="vehTicketCount">0</strong></p>
+                        </div>
+
+                        <div id="passengerNamesContainer">
+                            <!-- Passenger inputs generated here -->
+                        </div>
+
+                        <input type="hidden" id="vehHiddenPnr">
+                        <input type="hidden" id="vehHiddenEvent">
+                        <button type="submit" class="btn-admin" style="margin-top: 15px;"><i class="fas fa-check-circle"></i> Book Vehicle</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ===== TICKETS SECTION ===== -->
+            <div class="admin-section" id="section-tickets">
+                <h2 class="section-heading"><i class="fas fa-ticket-alt"></i> My Tickets & Bookings</h2>
+                
+                <div class="admin-card" style="margin-bottom: 30px;">
+                    <h3 class="card-title"><i class="fas fa-glass-cheers"></i> Event Bookings</h3>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Event Name</th>
+                                    <th>Date</th>
+                                    <th>Tickets</th>
+                                    <th>Amount</th>
+                                    <th>Status / PNR</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ticketsEventBody">
+                                <tr><td colspan="6" class="empty-msg">No events booked</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <h3 class="card-title"><i class="fas fa-bus"></i> Vehicle Reservations</h3>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Reservation ID</th>
+                                    <th>PNR No.</th>
+                                    <th>Event / Tour</th>
+                                    <th>Passengers</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ticketsVehicleBody">
+                                <tr><td colspan="5" class="empty-msg">No vehicle reservations</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== RESET PASSWORD SECTION (NEW) ===== -->
+            <div class="admin-section" id="section-reset">
+                <h2 class="section-heading"><i class="fas fa-lock"></i> Reset Password</h2>
+                <div class="admin-card" style="max-width: 500px;">
+                    <form id="resetPasswordForm" onsubmit="handleResetPassword(event)">
+                        <div class="form-field" style="margin-bottom: 15px;">
+                            <label>Current Password</label>
+                            <input type="password" id="resetOldPass" placeholder="Enter current password" required>
+                        </div>
+                        <div class="form-field" style="margin-bottom: 15px;">
+                            <label>New Password</label>
+                            <input type="password" id="resetNewPass" placeholder="Enter new password" required>
+                        </div>
+                        <div class="form-field" style="margin-bottom: 20px;">
+                            <label>Confirm New Password</label>
+                            <input type="password" id="resetConfirmPass" placeholder="Confirm new password" required>
+                        </div>
+                        <button type="submit" class="btn-admin" style="width: 100%; justify-content: center;"><i class="fas fa-save"></i> Update Password</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ========== BOOKING MODAL ========== -->
+    <div class="booking-modal-overlay" id="bookingModal">
+        <div class="booking-modal-content">
+            <div class="booking-modal-header">
+                <h2>Complete Your Booking</h2>
+                <button class="close-btn" onclick="closeBookingModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="booking-modal-body">
+                <h3 id="bookEventName">Event Name</h3>
+                <p id="bookEventDetails" style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">Date, Time, Place</p>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 15px 0;">
+                
+                <div class="form-grid form-grid-2">
+                    <div class="form-field">
+                        <label>Price per Ticket (₹)</label>
+                        <input type="text" id="bookTicketPrice" readonly style="background: #f5f5f5;">
+                    </div>
+                    <div class="form-field">
+                        <label>Number of Tickets</label>
+                        <input type="number" id="bookTicketCount" value="1" min="1" onchange="calculateTotal()" onkeyup="calculateTotal()">
+                    </div>
+                </div>
+
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-top: 20px; border: 1px solid #eee;">
+                    <span style="font-size: 1rem; color: #555;">Total Amount:</span>
+                    <strong id="bookTotalAmount" style="font-size: 1.5rem; color: #2e7d32;">₹0</strong>
+                </div>
+
+                <div id="paymentMethodContainer" style="display: none; margin-top: 20px;">
+                    <label>Payment Method</label>
+                    <select id="bookPaymentMethod" class="form-field" onchange="togglePaymentProof()">
+                        <option value="Online">Pay Online (UPI / QR)</option>
+                        <option value="Cash">Cash (At Venue)</option>
+                    </select>
+                </div>
+
+                <!-- NEW PAYMENT PROOF SECTION -->
+                <div id="paymentProofContainer" style="display: none; background: #f9f9f9; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                    <p style="margin-top:0; color:#7b1a1a;"><strong>Scan QR to Pay</strong></p>
+                    <div style="text-align: center; margin-bottom:10px;">
+                        <img id="eventQrDisplay" src="" alt="UPI QR Code" style="max-width: 150px; display: none;">
+                    </div>
+                    <p id="eventUpiDisplay" style="text-align: center; font-size:0.9rem; font-weight:bold; color:#555;"></p>
+                    
+                    <div class="form-field" style="margin-top:15px;">
+                        <label style="font-size:0.85rem; color:#666;">Transaction ID / UTR No.</label>
+                        <input type="text" id="bookTxnId" placeholder="Enter Transaction / UTR No.">
+                    </div>
+                    <div class="form-field" style="margin-top:10px;">
+                        <label style="font-size:0.85rem; color:#666;">Upload Screenshot of Payment</label>
+                        <input type="file" id="bookProofImg" accept="image/*">
+                    </div>
+                </div>
+
+                <input type="hidden" id="bookEventId">
+                <button class="btn-admin" style="width: 100%; margin-top: 20px; font-size: 1.1rem; padding: 12px; justify-content: center;" onclick="processBooking()"><i class="fas fa-check-circle"></i> Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/member.js"></script>
+</body>
+</html>

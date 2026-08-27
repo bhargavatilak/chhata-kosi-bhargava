@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Chhata Kosi Bhargava</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ========== LOADING OVERLAY ========== -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <i class="fas fa-om fa-spin"></i>
+            </div>
+            <h2>Welcome, Admin</h2>
+            <p>Loading Admin Panel...</p>
+            <div class="loading-bar">
+                <div class="loading-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ADMIN WRAPPER ========== -->
+    <div class="admin-wrapper" id="adminWrapper">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-om"></i> Admin Panel</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item active" data-section="dashboard">
+                    <i class="fas fa-home"></i> <span>Dashboard</span>
+                </li>
+                <li class="sidebar-menu-item" data-section="enroll">
+                    <i class="fas fa-user-plus"></i> <span>Enroll Member</span>
+                </li>
+                <li class="sidebar-menu-item" data-section="members">
+                    <i class="fas fa-users"></i> <span>Members</span>
+                </li>
+                <li class="sidebar-menu-item" data-section="requests">
+                    <i class="fas fa-file-alt"></i> <span>Member Requests</span>
+                </li>
+                <li class="sidebar-menu-item" data-section="events">
+                    <i class="fas fa-calendar-star"></i> <span>Events</span>
+                </li>
+                <li class="sidebar-menu-item" data-section="bookings">
+                    <i class="fas fa-ticket-alt"></i> <span>Event Bookings</span>
+                </li>
+                <li class="sidebar-menu-item" data-section="appointments">
+                    <i class="fas fa-calendar-check"></i> <span>Appointments</span>
+                </li>
+                <li class="sidebar-menu-item" data-section="vehicles">
+                    <i class="fas fa-bus"></i> <span>Vehicles</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="sidebar-logout" id="adminLogout">
+                    <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="admin-content">
+
+            <!-- Top Bar -->
+            <div class="admin-topbar">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="topbar-info">
+                    <span>Welcome, <strong>Admin</strong></span>
+                    <i class="fas fa-user-shield"></i>
+                </div>
+            </div>
+
+            <!-- ===== DASHBOARD SECTION ===== -->
+            <div class="admin-section active" id="section-dashboard">
+                <h2 class="section-heading"><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                <div class="stat-cards">
+                    <div class="stat-card stat-members">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statMembers">0</h3>
+                            <p>Total Members</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-requests">
+                        <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statRequests">0</h3>
+                            <p>Pending Requests</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-events">
+                        <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statEvents">0</h3>
+                            <p>Total Events</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-bookings">
+                        <div class="stat-icon"><i class="fas fa-ticket-alt"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statBookings">0</h3>
+                            <p>Event Bookings</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Members -->
+                <div class="admin-card" style="margin-top: 30px;">
+                    <h3><i class="fas fa-clock"></i> Recent Members</h3>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Member ID</th>
+                                    <th>Name</th>
+                                    <th>Mobile</th>
+                                    <th>Email</th>
+                                    <th>Gender</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentMembersBody">
+                                <tr><td colspan="5" class="empty-msg">No members enrolled yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== ENROLL MEMBER SECTION ===== -->
+            <div class="admin-section" id="section-enroll">
+                <h2 class="section-heading"><i class="fas fa-user-plus"></i> Enroll Member</h2>
+                <div class="admin-card">
+                    <form id="enrollForm">
+                        <div class="form-grid form-grid-4">
+                            <div class="form-field">
+                                <input type="text" id="enrollName" placeholder="Full Name" required>
+                            </div>
+                            <div class="form-field">
+                                <input type="tel" id="enrollMobile" placeholder="Mobile Number" required>
+                            </div>
+                            <div class="form-field">
+                                <input type="text" id="enrollAadhar" placeholder="Aadhar Number" required>
+                            </div>
+                            <div class="form-field">
+                                <input type="email" id="enrollEmail" placeholder="Email ID" required>
+                            </div>
+                        </div>
+                        <div class="form-grid form-grid-4">
+                            <div class="form-field">
+                                <input type="password" id="enrollPassword" placeholder="Password" required>
+                            </div>
+                            <div class="form-field">
+                                <input type="password" id="enrollConfirmPassword" placeholder="Confirm Password" required>
+                            </div>
+                            <div class="form-field">
+                                <select id="enrollGender" required>
+                                    <option value="Male" selected>Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <input type="date" id="enrollDob" required>
+                            </div>
+                        </div>
+                        <div class="form-grid form-grid-2">
+                            <div class="form-field">
+                                <input type="text" id="enrollPincode" placeholder="Pincode">
+                            </div>
+                            <div class="form-field">
+                                <input type="text" id="enrollTown" placeholder="Town / Village / City">
+                            </div>
+                        </div>
+                        <div class="form-field" style="margin-bottom: 16px;">
+                            <textarea id="enrollAddress" placeholder="Address" rows="4"></textarea>
+                        </div>
+                        <div class="form-field" style="margin-bottom: 20px;">
+                            <label class="file-label"><strong>Profile Picture</strong></label>
+                            <input type="file" id="enrollPhoto" accept="image/*">
+                        </div>
+                        <button type="submit" class="btn-admin"><i class="fas fa-user-plus"></i> Enroll Member</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ===== MEMBERS SECTION ===== -->
+            <div class="admin-section" id="section-members">
+                <h2 class="section-heading"><i class="fas fa-users"></i> Members</h2>
+                <div class="admin-card">
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Member ID</th>
+                                    <th>Name</th>
+                                    <th>Mobile</th>
+                                    <th>Email</th>
+                                    <th>Gender</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="membersTableBody">
+                                <tr><td colspan="6" class="empty-msg">No members enrolled yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== MEMBER REQUESTS SECTION ===== -->
+            <div class="admin-section" id="section-requests">
+                <h2 class="section-heading"><i class="fas fa-file-alt"></i> Member Requests</h2>
+                <div class="admin-card">
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Reference ID</th>
+                                    <th>Member Name</th>
+                                    <th>Change Type</th>
+                                    <th>New Value</th>
+                                    <th>Proof Type</th>
+                                    <th>Status</th>
+                                    <th>Remark</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requestsTableBody">
+                                <tr><td colspan="8" class="empty-msg">No member requests yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== EVENTS SECTION ===== -->
+            <div class="admin-section" id="section-events">
+                <h2 class="section-heading"><i class="fas fa-calendar-alt"></i> Events</h2>
+
+                <!-- Create Event Form -->
+                <div class="admin-card">
+                    <h3 class="card-title"><i class="fas fa-plus-circle"></i> Create Event</h3>
+                    <form id="eventForm">
+                        <div class="form-grid form-grid-4">
+                            <div class="form-field">
+                                <label>Event Name</label>
+                                <input type="text" id="eventName" placeholder="Enter Event Name" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Event Category</label>
+                                <select id="eventCategory" required>
+                                    <option value="" disabled selected>Select Event Category</option>
+                                    <option value="Festival">Festival</option>
+                                    <option value="Meeting">Meeting</option>
+                                    <option value="Tour">Tour</option>
+                                    <option value="Wedding">Wedding</option>
+                                    <option value="Social">Social Gathering</option>
+                                    <option value="Religious">Religious</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Event Date</label>
+                                <input type="date" id="eventDate" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Event Time</label>
+                                <input type="time" id="eventTime" required>
+                            </div>
+                        </div>
+                        <div class="form-grid form-grid-4">
+                            <div class="form-field">
+                                <label>Event Place</label>
+                                <input type="text" id="eventPlace" placeholder="Enter Event Place" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Booking Deadline</label>
+                                <input type="date" id="eventDeadline">
+                            </div>
+                            <div class="form-field">
+                                <label>Total Seats</label>
+                                <input type="number" id="eventSeats" placeholder="Enter Total Seats">
+                            </div>
+                            <div class="form-field">
+                                <label>Payment Type</label>
+                                <select id="eventPaymentType">
+                                    <option value="Free">Free Event</option>
+                                    <option value="Paid">Paid Event</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-grid form-grid-4" id="paidAmountRow" style="display: none;">
+                            <div class="form-field">
+                                <label>Event Fee (₹)</label>
+                                <input type="number" id="eventAmount" placeholder="Enter Amount">
+                            </div>
+                            <div class="form-field">
+                                <label>UPI ID</label>
+                                <input type="text" id="eventUpiId" placeholder="Enter UPI ID">
+                            </div>
+                            <div class="form-field">
+                                <label>Upload QR Code</label>
+                                <input type="file" id="eventQrCode" accept="image/*">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-admin"><i class="fas fa-calendar-plus"></i> Create Event</button>
+                    </form>
+                </div>
+
+                <!-- All Events Table -->
+                <div class="admin-card" style="margin-top: 30px;">
+                    <h3 class="card-title"><i class="fas fa-list"></i> All Events</h3>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eventsTableBody">
+                                <tr><td colspan="6" class="empty-msg">No events created yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== EVENT BOOKINGS SECTION ===== -->
+            <div class="admin-section" id="section-bookings">
+                <h2 class="section-heading"><i class="fas fa-ticket-alt"></i> Event Bookings</h2>
+                <div class="admin-card">
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Event Name</th>
+                                    <th>Member Name</th>
+                                    <th>Tickets</th>
+                                    <th>Amount</th>
+                                    <th>Payment Method</th>
+                                    <th>Status / PNR</th>
+                                    <th>Proof</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody">
+                                <tr><td colspan="10" class="empty-msg">No bookings yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== APPOINTMENTS SECTION ===== -->
+            <div class="admin-section" id="section-appointments">
+                <h2 class="section-heading"><i class="fas fa-calendar-check"></i> Appointments & Slots</h2>
+                <div class="admin-card">
+                    <h3>Create New Slot</h3>
+                    <form id="slotForm" onsubmit="createSlot(event)" style="margin-bottom: 20px;">
+                        <div class="form-grid form-grid-2">
+                            <div class="form-field">
+                                <label>Date</label>
+                                <input type="date" id="slotDate" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Time</label>
+                                <input type="time" id="slotTime" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-admin"><i class="fas fa-plus"></i> Add Slot</button>
+                    </form>
+                    
+                    <hr style="margin: 25px 0;">
+                    
+                    <h3>Available Slots (Unbooked)</h3>
+                    <div class="table-responsive" style="margin-bottom: 30px;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="availableSlotsTableBody">
+                                <tr><td colspan="4" class="empty-msg">No open slots available</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <hr>
+                    <h3 style="margin-top: 20px;">Booked Appointments</h3>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Member Name</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentsTableBody">
+                                <tr><td colspan="5" class="empty-msg">No appointments yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== VEHICLES SECTION ===== -->
+            <div class="admin-section" id="section-vehicles">
+                <h2 class="section-heading"><i class="fas fa-bus"></i> Vehicle Reservations</h2>
+                <div class="admin-card">
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Res ID</th>
+                                    <th>Member</th>
+                                    <th>Event / PNR</th>
+                                    <th>Passengers</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vehiclesTableBody">
+                                <tr><td colspan="6" class="empty-msg">No vehicle reservations yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== EDIT MEMBER MODAL ===== -->
+            <div id="editMemberModal" class="booking-modal-overlay">
+                <div class="booking-modal-content" style="max-width: 600px;">
+                    <button class="booking-modal-close" onclick="closeEditMemberModal()"><i class="fas fa-times"></i></button>
+                    <h2 style="margin-top:0; color:#7b1a1a;">Edit Member</h2>
+                    <form id="editMemberForm" onsubmit="saveEditMember(event)">
+                        <input type="hidden" id="editMemberId">
+                        <div class="form-field" style="margin-bottom: 10px;">
+                            <label>Name</label><input type="text" id="editMemberName" required>
+                        </div>
+                        <div class="form-field" style="margin-bottom: 10px;">
+                            <label>Mobile</label><input type="text" id="editMemberMobile" required>
+                        </div>
+                        <div class="form-field" style="margin-bottom: 10px;">
+                            <label>Aadhar</label><input type="text" id="editMemberAadhar" required>
+                        </div>
+                        <div class="form-field" style="margin-bottom: 10px;">
+                            <label>Email</label><input type="email" id="editMemberEmail" required>
+                        </div>
+                        <div class="form-grid form-grid-2" style="margin-bottom: 10px;">
+                            <div class="form-field"><label>DOB</label><input type="date" id="editMemberDob" required></div>
+                            <div class="form-field"><label>Pincode</label><input type="text" id="editMemberPincode"></div>
+                        </div>
+                        <div class="form-field" style="margin-bottom: 10px;">
+                            <label>Town</label><input type="text" id="editMemberTown">
+                        </div>
+                        <div class="form-field" style="margin-bottom: 20px;">
+                            <label>Address</label><input type="text" id="editMemberAddress">
+                        </div>
+                        <button type="submit" class="btn-admin" style="width:100%; justify-content:center;"><i class="fas fa-save"></i> Save Changes</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ===== PROOF MODAL (NEW) ===== -->
+            <div id="proofModal" class="booking-modal-overlay">
+                <div class="booking-modal-content" style="max-width: 500px; text-align: center;">
+                    <button class="booking-modal-close" onclick="closeProofModal()"><i class="fas fa-times"></i></button>
+                    <h2 style="margin-top:0; color:#7b1a1a;">Payment Proof</h2>
+                    <img id="proofImageDisplay" src="" alt="Proof" style="max-width: 100%; max-height: 70vh; margin-top: 15px; border-radius: 8px;">
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
